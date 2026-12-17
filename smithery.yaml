@@ -1,0 +1,37 @@
+# Smithery configuration for MCP for X ads
+# Schema: https://smithery.ai/docs/build/project-config
+# Remote HTTP MCP — server hosted at https://api.mcp.ai/p_x_ads
+
+name: mcp-for-x-ads
+displayName: "MCP for X ads"
+description: >
+  Traga as suas contas de anúncio do X (antigo Twitter) para o Claude, ChatGPT, Cursor ou o seu agente pela X Ads API oficial, entrando com o login do próprio X (sem senha na mcp.ai). O agente lê campanhas, grupos e posts promovidos, traz impressões, engajamentos, cliques, cliques no link, curtidas, reposts, respostas, seguidores e gasto de qualquer período, pausa ou ativa campanhas e grupos e muda o orçamento diário ou total. Toda mudança mostra uma prévia e só roda depois da sua confirmação. **O acesso abre por lista de espera** em [mcp.ai/x_ads](https://mcp.ai/x_ads) enquanto testamos com as primeiras contas de anúncio.
+
+version: 0.1.0
+license: MIT
+homepage: https://github.com/mcp-dir/mcp-for-x-ads
+repository: https://github.com/mcp-dir/mcp-for-x-ads
+
+tags:
+  - x-ads
+  - twitter-ads
+  - x-ads-api
+  - advertising
+  - ads-reporting
+  - paid-media
+  - marketing
+  - brazil
+
+# Remote HTTP MCP — sem startCommand local (servidor já hospedado)
+startCommand:
+  type: http
+  url: https://api.mcp.ai/p_x_ads
+
+auth:
+  type: oauth2
+  resourceMetadataUrl: https://api.mcp.ai/p_x_ads/.well-known/oauth-protected-resource
+  fallback:
+    type: agent-auth
+    description: >
+      Para clientes sem OAuth 2.1. O agente expõe uma tool authenticate(token).
+      Usuário gera o JWT em https://app.mcp.ai/agent-auth e cola no chat.
